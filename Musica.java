@@ -1,25 +1,25 @@
-public class MusicaAoVivo extends ConteudoStreaming {
+public class Musica extends ConteudoStreaming {
     private String artista;
-    private String evento;
+    private String musica;
 
-    public MusicaAoVivo(Plataforma plataforma, String artista, String evento) {
+    public Musica(Plataforma plataforma, String artista, String musica) {
         super(plataforma);
         this.artista = artista;
-        this.evento = evento;
+        this.musica = musica;
     }
 
     @Override
     public void assistir() {
-        System.out.println("\n=== Iniciando Show Ao Vivo ===");
+        System.out.println("\n=== Iniciando Música ===");
         System.out.println("Artista: " + artista);
-        System.out.println("Evento: " + evento);
+        System.out.println("Musica: " + musica);
         System.out.println("Plataforma: " + plataforma.getNomePlataforma());
-        plataforma.reproduzir(artista + " - " + evento + " (AO VIVO)");
+        plataforma.reproduzir(artista + " - " + musica);
     }
 
     @Override
     public String getTipo() {
-        return "Música Ao Vivo";
+        return "Música";
     }
 
     public String getArtista() {

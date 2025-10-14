@@ -2,50 +2,50 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MusicaAoVivoTest {
+public class MusicaTest {
 
     private Plataforma plataforma;
-    private MusicaAoVivo show;
+    private Musica musica;
 
     @BeforeEach
     public void setUp() {
         plataforma = new Mobile();
-        show = new MusicaAoVivo(plataforma, "Queen", "Live Aid 1985");
+        musica = new Musica(plataforma, "Aurora", "Dreams");
     }
 
     @Test
-    public void testShowCriadoCorretamente() {
-        assertNotNull(show);
-        assertEquals("Queen", show.getArtista());
+    public void testMusicaCriadaCorretamente() {
+        assertNotNull(musica);
+        assertEquals("Aurora", musica.getArtista());
     }
 
     @Test
     public void testGetTipo() {
-        assertEquals("Música Ao Vivo", show.getTipo());
+        assertEquals("Música", musica.getTipo());
     }
 
     @Test
     public void testAssistirNaoLancaExcecao() {
-        assertDoesNotThrow(() -> show.assistir());
+        assertDoesNotThrow(() -> musica.assistir());
     }
 
     @Test
     public void testPausarConteudo() {
-        assertDoesNotThrow(() -> show.pausarConteudo());
+        assertDoesNotThrow(() -> musica.pausarConteudo());
     }
 
     @Test
     public void testMudarQualidade() {
-        assertDoesNotThrow(() -> show.mudarQualidade("4K HDR"));
+        assertDoesNotThrow(() -> musica.mudarQualidade("4K HDR"));
     }
 
     @Test
     public void testShowComDiferentesPlataformas() {
-        MusicaAoVivo showTV = new MusicaAoVivo(new SmartTV(), "Metallica", "S&M2");
-        MusicaAoVivo showMobile = new MusicaAoVivo(new Mobile(), "Metallica", "S&M2");
+        Musica showTV = new Musica(new SmartTV(), "Aurora", "Everything Matters");
+        Musica showMobile = new Musica(new Mobile(), "Aurora", "Everything Matters");
 
-        assertEquals("Metallica", showTV.getArtista());
-        assertEquals("Metallica", showMobile.getArtista());
+        assertEquals("Aurora", showTV.getArtista());
+        assertEquals("Aurora", showMobile.getArtista());
         assertNotSame(showTV, showMobile);
     }
 }
